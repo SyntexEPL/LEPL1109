@@ -1444,6 +1444,9 @@ $$\text{Rec}^{\text{emp}}(\hat{G}) = \frac{TP}{TP + FN} \approx \text{Rec}(\hat{
 
 On peut optimiser $p^*$ en fonction de la précision et du recall. On aura un tradeoff, on ne peut pas minimiser les deux.
 
+On peut représenter ce tradeoff avec la Receiver Operating Curve (ROC), Recall vs FPR (1 - spécificité)
+$$FPR := \frac{FP}{FP + TN}$$
+
 
 \section{Unsupervised Learning}
 
@@ -1502,13 +1505,81 @@ $$V_{\chi_j} = \frac{1}{N} \sum_{i=1}^N x_{ij}^2$$
 La variance totale de $\chi$ est la somme des variances de toutes les features
 $$V_\chi := \sum_{j=1}^p V_{\chi_j} = \sum_{j=1}^p \frac{1}{N} \sum_{i=1}^N x_{ij}^2$$
 
-<...>
+
+
+<... How many PCs to keep>
+
+\subsubsection{Aspects importants de la PCA}
+
+Avant de calculer la PCA de $\chi$, il faut
+\begin{itemize}
+    \item Faire en sorte que les variables aient une moyenne nulle : $\frac{1}{N} \sum_{i=1}^N x_{ij} = 0$
+    \item Scale les variables pour imposer une variance unitaire
+\end{itemize}
+
 
 \subsection{Méthodes de Clusterisation}
 
+Organiser des données en clusters en fonction de la distance entre les points
+
 \subsubsection{K-Means}
 
+Soit un set de données non étiqueté (unlabled) $\chi = \{x_i\}_i^N \subset \mathbb{R}^p$
 
+On définit l'ensemble des $K$ clusters $\mathcal{C} := \{\mathcal{C}_1, \dots, \mathcal{C}_k\}$ :
+\begin{itemize}
+    \item $\mathcal{C}_j \subset [N] := \{1,\dots,N\}$, avec $\mathcal{C}_j$ l'ensemble des indices des points dans le cluster $j$
+    \item $\mathcal{C}_j \cap \mathcal{C}_{j'} = \emptyset$ si $j\neq j'$, et $\cup_j \mathcal{C}_j = [N]$
+\end{itemize}
+
+Pour K-means, on minimise les variations intra-cluster :
+$$V_{in}(\mathcal{C}) := \sum_{j=1}^K V_c(\mathcal{C}_j) := \sum_{j=1}^K \frac{1}{|\mathcal{C}_j|} \sum_{i,i'\in \mathcal{C}_j} ||x_i - x_{i'}||^2$$
+
+$$\hat{\mathcal{C}} = \operatorname*{arg\,min}_\mathcal{C} V_{in}(\mathcal{C})$$
+
+Malheureusement cette minimisation est NP-hard, on va donc trouver une solution approximée
+
+On observe que pour tout $\{a_i\}_{i=1}^S$
+$$\frac{1}{S} \sum_{i,i'=1}^S ||a_i - a_{i'}||^2 = 2 \sum_i ||a_i - \frac{1}{S} \sum_{i'} a_{i'}||^2$$
+
+on a donc
+$$\sum_{j=1}^K \frac{1}{|\mathcal{C}_j|} \sum_{i,i'\in \mathcal{C}_j} || x_i - x_{i'} ||^2 = 2\sum_{j=1}^K \sum_{i\in \mathcal{C}_j} ||x_i - c_j||^2$$
+avec $c_j$ la centroide du cluster $j$ : $c_j := \frac{1}{|\mathcal{C}_j|} \sum_{i\in \mathcal{C}_j} x_i$
+
+K-Means minimise donc la distance aux centroides, pour ce faire, on utilise l'algorithme de Lloyd-Max :
+\begin{enumerate}
+    \item Initialisation : On assigne aléatoirement les $K$ centroides $\{c_j\}_{j=1}^K$ à partir de $\mathcal{C}$
+    \item Mise à jour de $\mathcal{C}$ : Pour $1\leq j \leq K$
+    $$\mathcal{C}_j \leftarrow \{i \in [N] : ||x_i - c_j|| \leq ||x_i - c_{j'}||, \forall j' \in [K]\}$$
+    \item Mise à jour des centroides
+    $$c_j \leftarrow \frac{1}{|\mathcal{C}_j|} \sum_{i\in \mathcal{C}_j} x_i$$
+    \item Répéter les étapes 2 et 3 jusqu'à convergence (seulement un minimum local)
+\end{enumerate}
+
+\medskip
+
+\textbf{Nombre de clusters} :
+
+On définit :
+\begin{itemize}
+    \item Distance intra-cluster moyenne :
+    $$a(x_{i^*}) = \frac{1}{|\mathcal{C}_{j^*}| - 1} \sum_{i \in \mathcal{C}_{j^*}, i \neq i^*} d(x_{i^*},x_i)$$
+    \item Distance nearest-cluster moyenne :
+    $$b(x_{i^*}) = \operatorname*{min}_{j\neq j^*} \frac{1}{|\mathcal{C}_j|} \sum_{i\in \mathcal{C}_j} d(x_{i^*}, x_i)$$
+\end{itemize}
+
+Le score de silhouette de $x_{i^*}$ est
+$$s(x_{i^*}) = \frac{b(x_{i^*}) - a(x_{i^*})}{\operatorname*{max} (a(x_{i^*}), b(x_{i^*}))} \in [-1,1]$$
+
+\begin{itemize}
+    \item Éviter les clusters avec des scores de silhouette plus bas que la moyenne
+    \item Éviter les grandes fluctuations de score de silhouette au sein de chaque cluster
+    \item Essayer de maximiser la moyenne des scores de silhouette
+\end{itemize}
+
+
+
+<..SL3 18>
 
 
 \end{document}
