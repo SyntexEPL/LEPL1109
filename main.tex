@@ -1448,6 +1448,82 @@ On peut représenter ce tradeoff avec la Receiver Operating Curve (ROC), Recall 
 $$FPR := \frac{FP}{FP + TN}$$
 
 
+\subsection{Statistical Decision Theory}
+
+Objectif : Expliquer le comportement de moindres carrés, k-NN, $\dots$ sur des données nouvelles
+
+\subsubsection{Contexte}
+
+Soit $X \in \mathbb{R}^p$ un vecteur d'entrée aléatoire, et $Y \in \mathcal{Y}$ (les réels ou une classe), le vecteur de sortie aléatoire
+
+$X$ et $Y$ sont lié par une loi de distribution jointe $p(X,Y)$
+
+Le dataset est un échantillon de $N$ couples $(x_i,y_i)$ tirés indépendamment de cette loi
+
+\subsubsection{Fonction de perte}
+
+On cherche une fonction $f$ tel que $Y \approx \hat{Y} := f(X)$
+
+La SDT veut trouver $f$ en minimisant une erreur de prédiction définie par une \textbf{fonction de perte}
+
+$$l : (Y, f(X)) \in \mathcal{Y} \times \mathcal{Y} \quad \rightarrow \quad l(Y, f(X)) \in \mathbb{R}_+$$
+tel que
+$$Y \approx f(X) \quad \Leftrightarrow \quad l(Y,f(X)) \approx 0$$
+
+\begin{center} \includegraphics[scale=0.45]{images/common-losses.png} \end{center}
+
+\subsubsection{Risque}
+
+$$R(f) := \mathbb{E}l(Y,f(X)) = \int_{\mathbb{R}^p}\int_\mathcal{Y} l(y,f(x)) p(x,y) \: dx\: dy$$
+Le risque est l'erreur attendue du modèle
+
+En pratique on mesure le risque empirique :
+$$\hat{R}(f) := \frac{1}{N} \sum_{i=1}^N l(y_i, \hat{f}(x_i))$$
+Si $N \rightarrow +\infty$, on a $\hat{R}(f) \rightarrow R(f)$
+
+\subsubsection{Prédicteur de Bayes}
+
+On suppose $p(X=x,Y=y)$ connu, quel est la fonction $f$ qui minmise le risque $R(f)$
+
+\begin{enumerate}
+    \item Pour $p(X,Y) = p(Y,X)$, les marginales $p(X)$ et $p(Y)$ sont :
+    $$p(X=x) := \int_\mathcal{Y} p(X = x, Y = y) \: dy$$
+    $$p(Y=y) := \int_{\mathbb{R}^p} p(X=x, Y=y) \: dx$$
+    \item Pour $p(X,Y) = p(Y,X)$, la PDF de $Y$ si $X$ est :
+    $$p(Y|X) := \frac{p(Y,X)}{p(X)} \quad \Leftrightarrow \quad p(Y,X) = p(Y|X)p(X)$$
+    \item Théorème de Bayes : 
+    $$p(Y|X) = p(X|Y) \frac{p(Y)}{p(X)}$$
+    \item Loi de l'espérance totale : Pour toutes variables aléatoires $U$, $V$, et $g(U,V)$
+    $$\mathbb{E} g(U,V) = \mathbb{E}_{U,V} g(U,V) = \mathbb{E}_U(\mathbb{E}_{V|U}(g(u,V)|U=u))$$
+    où $\mathbb{E}_{V|U}(g(u,V)|U=u) := \int g(u,v) p(V=v|U=u) \: dv$
+
+    Appliquons cette loi au risque :
+    $$R(f) = \mathbb{E} l(Y,f(X)) = \mathbb{E}_X \underbrace{\mathbb{E}_{Y|X}(l(Y,f(x))|X=x)}_{r(f(x)|X=x)}$$
+
+    On définit le \textbf{risque conditionnel} :
+    $$r : z \in \mathbb{R} \rightarrow r(z|X = x) := \mathbb{E}_{Y|X}(l(Y,z)|X=x)$$
+    on a donc $R(f) = \mathbb{E}_X r(f(x)|X=x)$
+    
+    Trouver le $f$ optimale (minimiser $R(f)$) est donc équivalent à trouver $f$ tel que pour $x \in \mathbb{R}^p$ quelconque, $r(f(x)|X=x)$ est minimum
+\end{enumerate}
+
+Si on connait $p(Y|X)$, le prédicteur de Bayes est
+$$f^*(x) := \operatorname*{arg\,min}_{z\in\mathbb{Y}} r(z|X=x) = \operatorname*{arg\,min}_{z\in \mathbb{Y}} \mathbb{E}_{Y|X}(l(Y,z)|X=x)$$
+Le risque de Bayes est
+$$R^* := R(f^*) = \mathbb{E}_X \operatorname*{min}_{z\in \mathbb{Y}} \mathbb{E}_{Y|X}(l(Y,z)|X=x)$$
+
+Pour tout $f : \mathbb{R}^p \rightarrow \mathcal{Y}$ : $\quad R(f) \geq R^*$
+
+\subsubsection{Pourquoi k-NN fonctionne}
+
+Soit $\mathcal{T} = \{(x_i,y_i)\}_{i=1}^N$, k-NN approxime $f^*(x)$ à partir de $\mathcal{T}$
+$$\hat{Y}(x) = \frac{1}{k}\sum_{i:x_i\in N_k(x)} y_i =: \text{Mean}(\{y_i:x_i \in N_k(x)\})$$
+\begin{itemize}
+    \item $\text{Mean}()$ est une bonne appriximation de $\mathbb{E}$ si il y a assez d'échantillons dans $N_k(x)$
+    \item $X=x$ est imposé par le fait que $x\notin \{x_i\}_{i=1}^N$
+\end{itemize}
+
+
 \section{Unsupervised Learning}
 
 \subsection{Réduction de la dimensionnalité}
@@ -1489,7 +1565,7 @@ $k^\text{ème}$ composante principale $\varphi_{(k)}$ : Maximise $V$ sous la con
 Transformée PCA inverse : Puisque $\{\varphi_{(j)}\}_{j=1}^k$ est une base orthonormée, on peut projeter une valeur sur $\mathbb{R}^p$ avec
 $$x_i \in \mathbb{R}^p \to x_i' := \sum_{j=1}^{k} z_{i,j} \cdot \varphi_j \in \mathbb{R}^p$$
 
-\subsubsection{Combien de composante garder}
+\subsubsection{Combien de composantes garder}
 
 On suppose des données centrée ($\sum_{i=1}^N x_i = 0$)
 
@@ -1505,9 +1581,19 @@ $$V_{\chi_j} = \frac{1}{N} \sum_{i=1}^N x_{ij}^2$$
 La variance totale de $\chi$ est la somme des variances de toutes les features
 $$V_\chi := \sum_{j=1}^p V_{\chi_j} = \sum_{j=1}^p \frac{1}{N} \sum_{i=1}^N x_{ij}^2$$
 
+La PCA fournit une autre base orthonormée $\{\varphi_{(j)}\}_{j=1}^p$
 
+\textbf{Conservation de la variance} : soit $\mathcal{Z} = \{z_i\}_{i=1}^N$ et $z_i = \{\varphi_{(j)}^\top x_i\}_{j=1}^p$, la variance totale $V_\chi$ de $\chi$ est égale à la variance totale $V_\mathcal{Z}$ de $\mathcal{Z}$ :
 
-<... How many PCs to keep>
+$$V_{\chi} := \sum_{j=1}^{p} \frac{1}{N} \sum_{i=1}^{N} (\underbrace{e_j^\top x_i}_{x_{ij}})^2 = \sum_{j=1}^{p} \underbrace{\frac{1}{N} \sum_{i=1}^{N} (\varphi_{(j)}^\top x_i)^2}_{V(\varphi_{(j)})} = \underbrace{\sum_{j=1}^{p} \frac{1}{N} \sum_{i=1}^{N} z_{ij}^2}_{V_\mathcal{Z}} \quad \text{(Parseval)}$$
+
+La $j^\text{ème}$ composante explique seulement une partie de la variance
+$$\text{PVE}(j) := \frac{\frac{1}{N} \sum_{i=1}^{N} (\varphi_j^\top x_i)^2}{\frac{1}{N} \sum_{j=1}^{p} \sum_{i=1}^{N} x_{ij}^2} = \frac{V(\varphi_{(j)})}{V_{\chi}} \leq 1$$
+
+\textbf{Propritété} : PVE est une fonction décroissante
+
+La sélection du nombre de composantes se fait en fonction de $PVE(j)$ ou de $cPVE(j) := \sum_{l=1}^j PVE(l) \leq 1$
+
 
 \subsubsection{Aspects importants de la PCA}
 
@@ -1576,10 +1662,6 @@ $$s(x_{i^*}) = \frac{b(x_{i^*}) - a(x_{i^*})}{\operatorname*{max} (a(x_{i^*}), b
     \item Éviter les grandes fluctuations de score de silhouette au sein de chaque cluster
     \item Essayer de maximiser la moyenne des scores de silhouette
 \end{itemize}
-
-
-
-<..SL3 18>
 
 
 \end{document}
