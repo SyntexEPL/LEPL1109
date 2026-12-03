@@ -1523,7 +1523,79 @@ $$\hat{Y}(x) = \frac{1}{k}\sum_{i:x_i\in N_k(x)} y_i =: \text{Mean}(\{y_i:x_i \i
     \item $X=x$ est imposé par le fait que $x\notin \{x_i\}_{i=1}^N$
 \end{itemize}
 
+\subsection{Sélection de modèle et tradeoff biais-variance}
 
+\textbf{Overfitting} : Le modèle à trop de paramètres, il apprend donc toutes les entrées par coeur sans avoir une logique cohérente
+
+\textbf{Underfitting} : Le modèle n'a pas assez de paramètres pour avoir une logique cohérente
+
+\subsubsection{Décomposition biais-variance}
+
+On considère un cas spécifique :
+
+Un dataset $\mathcal{T} = \{(x_i,y_i)\}_{i=1}^N$ échantillonné depuis $p(X,Y)$  avec
+$$Y(X) = f(X) + \epsilon \quad \text{avec } \mathbb{E}(\epsilon) = 0, \; \mathbb{V}(\epsilon) = \sigma_\epsilon^2$$
+pour un certain bruit $\epsilon$ et $f$ déterministe mais inconnue
+
+\smallskip
+
+Une estimation $\hat{f}(\cdot) = f_{\hat{\beta}}(\cdot)$ de $f$, avec $\hat{\beta}$ entrainé depuis $\mathcal{T}$
+
+On a donc
+$$\hat{\beta} = \operatorname*{arg\,min}_\beta \frac{1}{N} \sum_{i=1}^N (y_i - f_\beta(x_i))^2 = \mathbb{E}_{(X,Y)\sim\mathcal{T}}l(Y(X),f_\beta(X))$$
+
+\medskip
+
+Pour $x_0 \notin \{x_i\}_{i=1}^N$, on étudie l'\textbf{erreur de prédiction attendue} $EPE(x_0)$ :
+$$EPE(x_0) := \mathbb{E}_{\mathcal{T},\epsilon_0} [(y_0 - \hat{f}(x_0))^2 | X=x_0]$$
+On peut calculer l'EPE avec le raisonnement suivant :
+$$y_0 - \hat{f}(x_0) = f(x_0) + \epsilon_0 - \hat{f}(x_0) = \epsilon_0 + (f(x_0) - \mathbb{E}_\mathcal{T} \hat{f}(x_0)) + (\mathbb{E}_\mathcal{T} \hat{f}(x_0) - \hat{f}(x_0))$$
+\begin{flalign*}\Rightarrow EPE(x_0) &= \mathbb{E}[(y_0 - \hat{f}(x_0))^2 | X = x_0]\\ &= \underbrace{\mathbb{E}_{\epsilon_0}^2}_{\sigma_\epsilon^2 \text{ (bruit)}} + \underbrace{(f(x_0) - \mathbb{E}_\mathcal{T} \hat{f}(x_0))^2}_{(\text{Biais } \hat{f}(x_0))^2} + \underbrace{\mathbb{E}_\mathcal{T} (\hat{f}(x_0) - \mathbb{E}_\mathcal{T} \hat{f}(x_0))^2}_{\mathbb{V}_\mathcal{T}(\hat{f}(x_0))}\end{flalign*}
+
+\begin{itemize}
+    \item \textbf{Biais} : Erreur du modèle 
+    
+    Diminue lorsque la flexibilité (nombre de paramètres) du modèle augmente
+
+    $\rightarrow$ Underfitting si trop grand
+
+    \item \textbf{Variance} : Variablité par rapport au dataset (à quel point la prédiction change lorsque le dataset est modifié)
+    
+    Augmente lorsque la flexibilité (nombre de paramètres) du modèle augmente
+
+    $\rightarrow$ Overfitting si trop grand (chaotique entre les points du dataset)
+\end{itemize}
+
+
+\medskip
+
+On doit trouver un tradeoff entre biais et variance
+
+
+
+\subsubsection{La malédiction de la dimensionalité}
+
+"A high-dimensional bread is almost all crust" (Si on prend les 10\% extérieur en longueur d'une hypersphère, plus la dimensionalité est grande, plus cette partie est importante)
+
+\medskip
+
+Pour k-NN, si on veut garder quelque chose de représentatif de la géométrie local, il faut beaucoup augmenter le nombre de sample si la dimensionalité est élevée (et que la densité d'échantillon reste la même).
+
+\medskip
+
+Dans certains cas, le nombre d'échantillons doit augmenter exponentiellement avec la dimensionalité
+
+\subsubsection{Solutions}
+
+Une fonction $f : \mathbb{R}^p \rightarrow \mathbb{R}$ à un nombre de degrés de liberté exponentiel avec $p$, on veut donc réduire ces degrés de liberté :
+
+\begin{itemize}
+    \item Restreindre la classe de fonction $\mathcal{F}$ (par exemple restreindre à une fonction linéaire)
+    \item Réduire les dimensions d'entrée en sélectionnat les features les plus importantes
+\end{itemize}
+
+
+\break
 \section{Unsupervised Learning}
 
 \subsection{Réduction de la dimensionnalité}
