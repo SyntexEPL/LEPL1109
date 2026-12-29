@@ -320,14 +320,14 @@ $$f_{F_{n1,n2}}(z) = \frac{\Gamma \left(\frac{n_1 + n_2}{2}\right) \left(\frac{n
 
 \section{Variable aléatoires multivariées}
 
-Un \textbf{vecteur aléatoire} $\mathbf{X} = (X_1, \dots, X_d)^\top$ est une application $\Omega \rightarrow \mathbb{R}^p$
+Un \textbf{vecteur aléatoire} $\mathbf{X} = (X_1, \dots, X_d)^\top$ est une application $\Omega \rightarrow \mathbb{R}^d$
 
 \medskip
 
-Si $X_1, \dots, X_d$ sont continues, la fonction de distribution de probablité multivariée (pdf) est
+Si $X_1, \dots, X_d$ sont continues, la fonction de distribution de probablité multivariée (pdf) est $f$ tel que ($F$ est la cdf)
 
 \begin{align*}
-P(\mathbf{X} \leq \mathbf{x}) &= P(X_1 \leq x_1, \dots, X_d \leq x_d) \\
+F(x) = P(\mathbf{X} \leq \mathbf{x}) &= P(X_1 \leq x_1, \dots, X_d \leq x_d) \\
 &= \int_{-\infty}^{x_d} \dots \int_{-\infty}^{x_1} f(u_1, \dots, u_d) \,du_1 \dots du_d
 \end{align*}
 
@@ -345,14 +345,13 @@ P(\mathbf{X} = \mathbf{x}) &= P(X_1 = x_1, \dots, X_d = x_d) \\
 
 \textbf{Continu} :
 
-Soit $\mathbf{X} = (X_1, \dots, X_d)^\top$ un vecteur aléatoire continu. La pdf marginale de $X_k$ pour $k=1,\dots,d$ est
+Soit $\mathbf{X} = (X_1, \dots, X_d)^\top$ un vecteur aléatoire continu. La cdf et pdf marginale de $X_k$ pour $k=1,\dots,d$ sont
 
 \begin{align*}
-P(X_k \le x) &= P(X_1 \le \infty, \dots, X_k \le x, \dots, X_d \le \infty) \\
+F_{X_k}(x) = P(X_k \le x) &= P(X_1 \le \infty, \dots, X_k \le x, \dots, X_d \le \infty) \\
 &= \int_{-\infty}^{+\infty} \dots \int_{-\infty}^{x} \dots \int_{-\infty}^{+\infty} f(u_1, \dots, u_d) du_1 \dots du_d
 \end{align*}
 
-On a
 \begin{align*}
 f_{X_k}(x) &= \frac{\partial}{\partial x} P(X_k \leq x) \\
 &= \int_{-\infty}^{+\infty} \dots \int_{-\infty}^{+\infty} f(u_1, \dots, u_{k-1}, x, u_{k+1}, \dots, u_d) du_1 \dots du_d .
@@ -380,7 +379,7 @@ Pour un petit $\Delta$, la pdf peut être interprétée comme une probabilitée
 
 $$f(x_1,\dots,x_d) \Delta^d \approx P(x_1 \leq X_1 \leq x_1 + \Delta, \dots, x_d \leq X_d \leq x_d + \Delta)$$
 
-Le théorème de Bayes dit que pour tout sous-ensemble $A$ et $B$ de $\mathbb{R}^p$, la probabilité que $X\in A$, en sachant que $X \in B$ est :
+Le théorème de Bayes dit que pour tout sous-ensemble $A$ et $B$ de $\mathbb{R}^d$, la probabilité que $X\in A$, en sachant que $X \in B$ est :
 $$P(\mathbf{X} \in A | \mathbf{X} \in B) = \frac{P(\mathbf{X} \in A \cap B)}{P(\mathbf{X} \in B)}$$
 
 Si $d=2$, on défini la pdf conditionelle de la variable aléatoire $X_1|X_2$ :
@@ -388,7 +387,7 @@ $$f_{X_1|X_2}(x_1|x_2) = \frac{f(x_1,x_2)}{f_{X_2}(x_2)}$$
 $$f_{X_1|X_2}(x_1|x_2)\Delta \approx P(x_1 \leq X_1 \leq x_1 + \Delta | X_2=x_2)$$
 
 Si on partitionne $\mathbf{X}$ en $\mathbf{X}_A | \mathbf{X}_B$, la pdf conditionnelle est donnée par
-$$f_{\mathbf{X}_A|\mathbf{X}_B} (\mathbf{x}_A|\mathbf{x}_B) = \frac{f((\mathbf{x}_A,\mathbf{x}_A))}{f_{\mathbf{X}_B}(\mathbf{x}_B)}$$
+$$f_{\mathbf{X}_A|\mathbf{X}_B} (\mathbf{x}_A|\mathbf{x}_B) = \frac{f((\mathbf{x}_A,\mathbf{x}_B))}{f_{\mathbf{X}_B}(\mathbf{x}_B)}$$
 $$p_{\mathbf{X}_A|\mathbf{X}_B} (\mathbf{x}_A|\mathbf{x}_B) = \frac{p((\mathbf{x}_A,\mathbf{x}_B))}{p_{\mathbf{X}_B}(\mathbf{x}_B)}$$
 
 
@@ -571,7 +570,7 @@ $$\mathbb{E}(\widehat{\theta}) = \mathbb{E}(h(X_1, \dots, X_n)) = \theta.$$
 Le \textbf{biais} est la différence entre l'espérance et la vraie valeur inconnue :
 $$B(\hat{\theta}) = \mathbb{E}(\hat{\theta}) - \theta$$
 
-La MSE (mean sqaure error) mesure l'erreur moyenne
+La MSE (mean square error) mesure l'erreur au carré moyenne
 $$MSE(\hat{\theta}) = \mathbb{E}\left(\left(\hat{\theta}-\theta\right)^2\right) = B(\hat{\theta})^2 + \mathbb{V}(\hat{\theta})$$
 
 
@@ -612,18 +611,20 @@ Puisque $X_{i:n}$ sont indépendants, la probabilité d'observer les réalisatio
 La probabilité que l'échantillon observé ait été généré par le modèle est proportionnel à la fonction de vraisemblance :
 $$L(x_1,\dots,x_n|\theta) := \Pi_{k=1}^n f(x_k|\theta)$$
 
+En pratique on utilise la fonction de log-vraisemblance :
+$$l(x_1,\dots,x_n|\theta) = \sum_{k=1}^n \ln(f(x_k|\theta))$$
+
+
 Le MLE (maximum likelihood estimator) de $\theta$ est la valeur qui maximise la vraisemblance de l'échantillon observé
-$$\hat{\theta} = \arg \max\limits_\theta L(x_1, \dots, x_n|\theta)$$
+$$\hat{\theta} = \arg \max\limits_\theta L(x_1, \dots, x_n|\theta) = \arg \max\limits_\theta l(x_1, \dots, x_n|\theta)$$
 
 Propriétés de la MLE :
 \begin{itemize}
-    \item Une MLE est asymptotiquement sans biais, et asynmptotiquement normale
+    \item Une MLE est asymptotiquement sans biais, et asymptotiquement normale
     \item Une MLE est de variance minimum (par rapport à tout autre estimateur asymptotiquement sans biais)
 \end{itemize}
 
 \textbf{En discret} :
-$$\hat{\theta} = \arg \max\limits_{\theta} l(x_1,\dots,x_n|\theta)$$
-où $l(\cdot)$ est la somme des log de la pmf:
 $$l(x_1, \dots, x_n|\theta) = \sum_{i=1}^n \ln(p(x_k|\theta))$$
 
 
@@ -677,7 +678,7 @@ $$\bar{X} \sim N\left(\mu, \frac{\sigma^2}{n}\right) \quad \frac{\bar{X} - \mu}{
 Dans ce cas $\bar{X}$ est un estimateur de $\mu$ et $\sigma^2$ est connu, on peut trouver
 $$P \left( z_{\alpha/2} \leq \frac{\bar{X} - \mu}{\sqrt{\sigma^2/n}} \leq z_{1-\alpha/2} \right) = 1 - \alpha$$
 Comme $-z_{1-\alpha/2} = z_{\alpha/2}$. L'intervalle de confiance $1-\alpha$ pour $\mu$ est
-$$\left[ \bar{X} - z_{1-\alpha/2} \sqrt{\sigma^2/n}; \bar{X} + z_{1-\alpha/2} \sqrt{\sigma^2/n} \right]$$
+$$\mu \in \left[ \bar{X} - z_{1-\alpha/2} \sqrt{\sigma^2/n} \; ; \; \bar{X} + z_{1-\alpha/2} \sqrt{\sigma^2/n} \right] \quad \text{avec $1-\alpha$ de confiance}$$
 
 \bigskip
 
@@ -705,7 +706,7 @@ $$
 
 Une variable variable aléatoire Student's T est $= T_n = \frac{Y}{\sqrt{Z/n}}$ où $Z \sim \chi_n^2$ et $Y\sim N(0,1)$, alors :
 
-Si $X_i \sim \mathcal{N}(\mu,\sigma^2)$ alors le ratio suivant est une variable aléaatoire Student's T
+Si $X_i \sim \mathcal{N}(\mu,\sigma^2)$ alors le ratio suivant est une variable aléatoire Student's T
 $$\frac{\bar{X} - \mu}{\sqrt{\frac{S^2}{n}}} \sim t_{n-1}$$
 
 Dans ce cas, $\bar{X}$ est un estimateur de $\mu$, et $\sigma$ est inconnu :
@@ -770,7 +771,7 @@ $$T(\mathbf{X}) = \frac{\bar{X} - \mu_0}{\sqrt{\frac{S^2}{n}}}\sim t_{n-1}$$
 On trouve une valeur critique $c$ sous la supposition que $H_0$ est vrai :
 \begin{itemize}
     \item $P(T(\mathbf{X}) > c | H_0 \text{ est vrai}) = \alpha$
-    \item $P(T(\mathbf{X}) < c | H_0 \text{ est vrai}) = \alpha$
+    \item $P(T(\mathbf{X}) < -c | H_0 \text{ est vrai}) = \alpha$
     \item $P(T(\mathbf{X}) < -c \text{ ou } T(\mathbf{X}) > c | H_0 \text{ est vrai}) = \alpha$
 \end{itemize}
 
@@ -935,13 +936,13 @@ $$ Y_i | \mathbf{x}_i \sim \mathcal{N}(\mathbf{x}_i^\top \boldsymbol{\beta}; \si
 
 L'estimation de $\theta$ maximise la fonction de vraisemblance $\log$ :
 \begin{align*}
-I(\theta) &= \sum_{i=1}^{n} \ln \left( \frac{1}{\sigma\sqrt{2\pi}} \exp \left( -\frac{1}{2} \frac{(y_i - \mathbf{x}_i^\top \beta)^2}{\sigma^2} \right) \right) \\
+l(\theta) &= \sum_{i=1}^{n} \ln \left( \frac{1}{\sigma\sqrt{2\pi}} \exp \left( -\frac{1}{2} \frac{(y_i - \mathbf{x}_i^\top \beta)^2}{\sigma^2} \right) \right) \\
 &= \sum_{i=1}^{n} \left( -\ln(\sigma\sqrt{2\pi}) - \frac{1}{2} \left( \frac{(y_i - \mathbf{x}_i^\top \beta)^2}{\sigma^2} \right) \right) \\
 &\propto \underbrace{- \sum_{i=1}^{n} (y_i - \mathbf{x}_i^\top \beta)^2}_{(*)}
 \end{align*}
 Donc, pour un $\sigma > 0$ donné, l'estimation de $\beta$ minimise $*$
 
-$$\hat{\beta} = \arg_\beta \min (\mathbf{y} - \mathbf{X}\beta)^\intercal (\mathbf{y} - \mathbf{X} \beta) = \arg_\beta \min \sum_{i=1}^n (y_i - \mathbf{x}_i^\intercal \beta)^2$$
+$$\hat{\beta} = \operatorname{arg}\min_\beta (\mathbf{y} - \mathbf{X}\beta)^\intercal (\mathbf{y} - \mathbf{X} \beta) = \operatorname{arg}\min_\beta \sum_{i=1}^n (y_i - \mathbf{x}_i^\intercal \beta)^2$$
 $$\hat{\beta} = (\mathbf{X}^\intercal \mathbf{X})^{-1} \mathbf{X}^\intercal \mathbf{y}$$
 
 \bigskip
@@ -1000,7 +1001,7 @@ Si $\bar{x^2} = \frac{1}{n} \sum_{i=1}^n x_i^2$, leur variances sont
 $$ V(\hat{\beta_0}) = \frac{\sigma^2 \overline{x^2}}{S_{xx}} \qquad ; \qquad V(\hat{\beta_1}) = \frac{\sigma^2}{S_{xx}} \qquad ; \qquad C(\hat{\beta_0}, \hat{\beta_1}) = \frac{-\sigma^2 \bar{x}}{S_{xx}} $$
 où $S_{xx} = \sum_{i=1}^n (x_i-\bar{x})^2$ (mais $\sigma^2$ est inconnu, en pratique on le remplace par $\hat{\sigma}^2$, alors $\hat{\beta}_0$ et $\hat{\beta}_1$ deviennet des student's T)
 
-\subsection{Test de signification de régression linéaire}
+\subsection{Test de significativité de régression linéaire}
 
 \begin{comment}
 Puisque $SST = SSE + SSR$ et puisqu'une variabe aléatoire $\chi_n^2$ est une somme de $n$ variables aléatoires :
@@ -1093,7 +1094,7 @@ Globalement juste de la régression linéaire
 
 \subsection{Time-series}
 
-Une \textbf{time-series} est un vecteur indexé par temps : $\mathbf{x} = (x_t)_{t=1,2,\dots,T}$, ddes réalisations de la variable aléatoire $(X_t)_{t=1,2,\dots,T}$.
+Une \textbf{time-series} est un vecteur indexé par temps : $\mathbf{x} = (x_t)_{t=1,2,\dots,T}$, des réalisations de la variable aléatoire $(X_t)_{t=1,2,\dots,T}$.
 
 Si la pdf de $X_t$ est $f_t(x)$, la fonction moyenne est :
 $$\mu_t = \mathbb{E}(X_t) = \int_{-\infty}^{+\infty} x f_t(x) \,dx ,$$
@@ -1160,7 +1161,7 @@ Le minimum indique le nombre optimal de lags
 
 \section{Supervised Learning}
 
-Hyper paramètre : Paramètre pas appris lors de l'entrainement, mais en utilisant plusieurs entrainement par exemple
+Hyper paramètre : Paramètre pas appris lors de l'entrainement, mais en utilisant plusieurs entrainements par exemple
 
 \subsection{Introduction}
 
@@ -1170,7 +1171,7 @@ La dimension "$N$" est réservée pour la taille d'un set (de données)
 
 Toutes les matrices (et vecteurs) avec $N$ lignes sont en \textbf{gras}
 
-Les variables aléatoires sont noté en majuscule
+Les variables aléatoires sont notées en majuscule
 
 La pmf/pdf d'un fonction discrète/continue, avec la variable aléatoire $X$ est "$p_X$"
 
@@ -1261,7 +1262,7 @@ $$N_k(x) : \text{L'ensemble de $k$ points les plus proches de $x$ dans $\{x_i\}_
 
 $$\hat{Y}(x) = \frac{1}{k} \sum_{i:\: x_i \in N_k(x)} y_i$$
 
-La prédiction est la moyenne local, elle est non-paramétrique
+La prédiction est la moyenne locale, elle est non-paramétrique
 
 \subsubsection{Classification}
 
