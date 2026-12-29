@@ -230,7 +230,7 @@ On en déduit les propriétés suivantes :
 
 \medskip
 
-La corrélation est une mesure the la dépendance linéaire entre deux variables aléatoires. Elle n'a pas d'unité et est dans $[-1,1]$
+La corrélation est une mesure de la dépendance linéaire entre deux variables aléatoires. Elle n'a pas d'unité et est dans $[-1,1]$
 
 \medskip
 
@@ -512,24 +512,6 @@ $$f(x_1, \dots, x_d) = \frac{1}{\sqrt{det(2\pi \Sigma)}} \exp\left(-\frac{1}{2} 
 avec $\Sigma$ la matrice de covariance $d\times d$, et $\mathbf{\mu} = (\mu_1,\dots,\mu_d)$ le vecteur moyenne
 
 \medskip
-
-\textbf{Propriétés} :
-
-\begin{itemize}
-    \item $\Sigma$ est diagonale $\Leftrightarrow$ $X_1,\dots,X_d$ sont indépendants
-    \item Si $\textbf{m} \in \mathbb{R}^d$ et $\mathbf{M}$ une matrice $d\times d$ alors
-    $$\mathbf{Y} = \mathbf{m} + \mathbf{MX}$$
-    est une normale multivariée $\mathcal{N}(\mu_\mathbf{Y},\Sigma_\mathbf{Y})$ avec comme moyenne et covariance :
-    $$\mathbf{\mu_Y} = \mathbf{m} + \mathbf{M\mu}$$
-    $$\Sigma_Y = \mathbf{M}\Sigma\mathbf{M}^\top$$
-\end{itemize}
-
-\textbf{Conséquences}
-
-\begin{itemize}
-    \item $\mathbf{Y} = \Sigma^{-1/2} \mathbf{X} - \mu$ est $\mathcal{N}(0,I_d)$ (avec $\Sigma^{1/2}$ tel que $\Sigma^{1/2}\Sigma^{1/2\top} = \Sigma$)
-    \item $X_j \sim \mathcal{N}(\mu_j,\sigma_{jj})$
-\end{itemize}
 
 Soit $\mathbf{X} = (\mathbf{X}_A,\mathbf{X}_B)^\top \sim \mathcal{N}(\mu,\Sigma)$ avec $\mathbf{X}_A$ et $\mathbf{X}_B$ de dimensions $p$ et $d-p$. On a
 $$\mu = \begin{pmatrix}
