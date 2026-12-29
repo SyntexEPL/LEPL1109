@@ -49,7 +49,7 @@ $$\sum_i p(x_i) = 1$$
 
 \subsection{Densité de probabilités}
 
-La \textbf{pdf} (probability density function) $f(x) \geq 0$ d'une variable aléatoire continue $X$ est une fonction tel que $\forall I \subset \mathbb{R}$
+La \textbf{pdf} (probability density function) $f(x) \geq 0$ d'une variable aléatoire continue $X$ est une fonction telle que $\forall I \subset \mathbb{R}$
 $$P(X \in I) = \int_I f(x) \: dx$$
 
 La \textbf{cdf} (cumulative distribution function) $F(x)$ indique la probablité que $X \leq x$
@@ -127,7 +127,7 @@ $$f_Y(y) = \frac{1}{|b|} f_X \left(\frac{y - a}{b}\right)$$
 \begin{itemize}
     \item \textbf{Population} : Collection de tous les résultats possibles qui nous intéressent
     \item \textbf{Échantillon} : Un subset de population
-    \item \textbf{Statistiques} descriptives : Branche des statistiques qui s'occupe de l'organisation et de l'affichage des données
+    \item \textbf{Statistiques descriptives} : Branche des statistiques qui s'occupe de l'organisation et de l'affichage des données
 \end{itemize}
 
 \subsection{Moyenne, Médiane et Quantiles}
@@ -144,10 +144,10 @@ $$f_Y(y) = \frac{1}{|b|} f_X \left(\frac{y - a}{b}\right)$$
 
 \begin{itemize}
     \item \textbf{Range} : $x_{max} - x_{min}$
-    \item \textbf{Inter-Quartile Range (IQR)} : La différence entre des quartiles symétriques, par exemple $IQR = q_{0.75} - q_{0.25}$
+    \item \textbf{Inter-Quartile Range (IQR)} : La différence entre les quartiles symétriques, $IQR = q_{0.75} - q_{0.25}$
     \item \textbf{Outliers} : Observations qui sont trop loin du reste des données, qui pourraient être due à des erreurs
     
-    Une observation est considérée comme susbecte si elle est plus bas que $q_{0.25} - 1.5 \times IQR$ ou plus haut que $q_{0.75} + 1.5 \times IQR$
+    Une observation est considérée comme suspecte si elle est plus bas que $q_{0.25} - 1.5 \times IQR$ ou plus haut que $q_{0.75} + 1.5 \times IQR$
 \end{itemize}
 
 \subsection{Analyse graphique}
@@ -482,7 +482,7 @@ Alors $\mathbf{Y} = M\mathbf{X} + \mathbf{m}$ est un vecteur aléatoire de taill
 
 \subsection{Indépendance}
 
-Les variables aléatoires $X_k$ pour $k=1,\dots,d$ sont indépendants ssi la pdf est le produit des pdfs marginaux
+Les variables aléatoires $X_k$ pour $k=1,\dots,d$ sont indépendantes ssi la pdf est le produit des pdfs marginaux
 
 $$f(x_1, \dots, x_d) = \prod_{k=1}^{d} f_{X_k}(x_k).$$
 $$p(x_1, \dots, x_d) = \prod_{k=1}^{d} P(X_k = x_k).$$
@@ -568,7 +568,7 @@ L'estimateur est une variable aléatoire
 $\hat{\theta}$ est un estimateur non-biaisé de $\theta$ si
 $$\mathbb{E}(\widehat{\theta}) = \mathbb{E}(h(X_1, \dots, X_n)) = \theta.$$
 
-Le \textbf{biais} est la différence entre l'espérance et la vrai valeur inconnue :
+Le \textbf{biais} est la différence entre l'espérance et la vraie valeur inconnue :
 $$B(\hat{\theta}) = \mathbb{E}(\hat{\theta}) - \theta$$
 
 La MSE (mean sqaure error) mesure l'erreur moyenne
@@ -594,7 +594,7 @@ $$\mu_k(\hat{\theta}_{\text{obs}}) = m_k \quad k = 1, \dots, d.$$
 
 $\bar{X}$ est un estimateur non-biaisé de $\mathbb{E}(X)$
 
-Cette méthode est facile à appliquée, mais elle peut avoir des résulats moins précis que d'autres méthodes
+Cette méthode est facile à appliquer, mais elle peut avoir des résulats moins précis que d'autres méthodes
 
 
 \subsection{Maximum de vraisemblance}
@@ -609,7 +609,7 @@ Puisque $X_{i:n}$ sont indépendants, la probabilité d'observer les réalisatio
 &= \prod_{k=1}^{n} f(x_k|\theta) dx .
 \end{align*}
 
-La probabilité que l'échantillon observée a été générée par le modèle est proportionnel à la fonction de vraisemblance :
+La probabilité que l'échantillon observé ait été généré par le modèle est proportionnel à la fonction de vraisemblance :
 $$L(x_1,\dots,x_n|\theta) := \Pi_{k=1}^n f(x_k|\theta)$$
 
 Le MLE (maximum likelihood estimator) de $\theta$ est la valeur qui maximise la vraisemblance de l'échantillon observé
@@ -667,7 +667,7 @@ $$
 
 \subsection{Propriétés de $\bar{X}$ et $S^2$ (moyenne et variance empirique)}
 
-Un \textbf{interval de confiance} pour $\mu$ au niveau $1 - \alpha$ est un interval $[\mu_L,\mu_U]$ tel que $\mu$ est dans l'interval avec probabilitée de $1 - \alpha$
+Un \textbf{intervalle de confiance} pour $\mu$ au niveau $1 - \alpha$ est un intervalle $[\mu_L,\mu_U]$ tel que $\mu$ est dans l'intervalle avec probabilitée de $1 - \alpha$
 
 \bigskip
 
@@ -676,7 +676,7 @@ $$\bar{X} \sim N\left(\mu, \frac{\sigma^2}{n}\right) \quad \frac{\bar{X} - \mu}{
 
 Dans ce cas $\bar{X}$ est un estimateur de $\mu$ et $\sigma^2$ est connu, on peut trouver
 $$P \left( z_{\alpha/2} \leq \frac{\bar{X} - \mu}{\sqrt{\sigma^2/n}} \leq z_{1-\alpha/2} \right) = 1 - \alpha$$
-Comme $-z_{1-\alpha/2} = z_{\alpha/2}$. L'interval de confiance $1-\alpha$ pour $\mu$ est
+Comme $-z_{1-\alpha/2} = z_{\alpha/2}$. L'intervalle de confiance $1-\alpha$ pour $\mu$ est
 $$\left[ \bar{X} - z_{1-\alpha/2} \sqrt{\sigma^2/n}; \bar{X} + z_{1-\alpha/2} \sqrt{\sigma^2/n} \right]$$
 
 \bigskip
@@ -695,7 +695,7 @@ Si $X \sim N(\mu, \sigma^2)$, alors $S^2$ est un estimateur de $\sigma$. Puisque
 $$
 P\left(\chi^2_{n-1, \alpha/2} \leq (n-1)\frac{S^2}{\sigma^2} \leq \chi^2_{n-1, 1-\alpha/2}\right) = 1 - \alpha
 $$
-L'interval de confiance $1 - \alpha$ est donc
+L'intervalle de confiance $1 - \alpha$ est donc
 $$
 \left[\frac{(n-1)}{\chi^2_{n-1, 1-\alpha/2}}S^2; \frac{(n-1)}{\chi^2_{n-1, \alpha/2}}S^2\right]
 $$
@@ -711,7 +711,7 @@ $$\frac{\bar{X} - \mu}{\sqrt{\frac{S^2}{n}}} \sim t_{n-1}$$
 Dans ce cas, $\bar{X}$ est un estimateur de $\mu$, et $\sigma$ est inconnu :
 $$P\left(t_{n-1, \alpha/2} \leq \frac{\bar{X} - \mu}{\sqrt{S^2/n}} \leq t_{n-1, 1-\alpha/2}\right) = 1 - \alpha$$
 
-la Student's T est symmétrique : $-t_{n-1,\alpha/2} = t_{n-1, 1-\alpha/2}$. L'interval de confidence $1-\alpha$ est donc
+la Student's T est symmétrique : $-t_{n-1,\alpha/2} = t_{n-1, 1-\alpha/2}$. L'intervalle de confidence $1-\alpha$ est donc
 $$\mu \in \left[ \bar{X} - t_{n-1, 1-\alpha/2} \sqrt{S^2/n}; \bar{X} + t_{n-1, 1-\alpha/2} \sqrt{S^2/n} \right]$$
 
 
@@ -732,7 +732,7 @@ L'\textbf{hypothèse nulle} notée $H_0 = \theta \in \Theta_0$ et dit l'affirmat
 La décision de rejeter ou non l'hypothèse nulle $H_0$ est basée sur l'échantillon. Il y a 4 cas possibles :
 \begin{center} \includegraphics[scale=0.4]{images/hypothese-cas.png} \end{center}
 
-La probabilitée de faire une erreur de type 1 s'appelle le \textbf{niveau de signification} du test, et se dénote $\alpha$
+La probabilitée de faire une erreur de type 1 s'appelle le \textbf{niveau de signification} du test, et se note $\alpha$
 
 \medskip
 
@@ -808,17 +808,17 @@ On rejette $H_0$ au niveau $\alpha$ si
 
 \subsection{P-valeur}
 
-La \textbf{P-valeur} est le plus bas niveau de signification pour lequel les données indiques une rejection de l'hypothèse nulle
+La \textbf{P-valeur} est le plus bas niveau de signification pour lequel les données indiquent une rejection de l'hypothèse nulle
 
 \medskip
 
-Soit $T(\mathbf{X})$ une statistique de test tel que les petites valeurs de $T$ montre que $H_0$ est faux. Pour un échantillon donné $\mathbf{x}$, la p-valeur est :
+Soit $T(\mathbf{X})$ une statistique de test telle que les petites valeurs de $T$ montre que $H_0$ est faux. Pour un échantillon donné $\mathbf{x}$, la p-valeur est :
 $$ p(\mathbf{x}) = P(T(\mathbf{X}) < T(\mathbf{x}) \mid H_0 \text{ est vrai}) $$
 
-Soit $T(\mathbf{X})$ une statistique de test tel que les grandes valeurs de $T$ montre que $H_0$ est faux. Pour un échantillon donné $\mathbf{x}$, la p-valeur est :
+Soit $T(\mathbf{X})$ une statistique de test telle que les grandes valeurs de $T$ montre que $H_0$ est faux. Pour un échantillon donné $\mathbf{x}$, la p-valeur est :
 $$ p(\mathbf{x}) = P(T(\mathbf{X}) > T(\mathbf{x}) \mid H_0 \text{ est vrai}) $$
 
-Soit $T(\mathbf{X})$ une statistique de test \textbf{symmétrique autour de 0} tel que les petites et grandes valeurs de $T$ montre que $H_0$ est faux. Pour un échantillon donné $\mathbf{x}$, la p-valeur est :
+Soit $T(\mathbf{X})$ une statistique de test \textbf{symmétrique autour de 0} telle que les petites et grandes valeurs de $T$ montre que $H_0$ est faux. Pour un échantillon donné $\mathbf{x}$, la p-valeur est :
 $$ p(\mathbf{x}) = 2P(T(\mathbf{X}) > |T(\mathbf{x})| \mid H_0 \text{ est vrai}) $$
 
 Une petite p-valeur indique que $H_0$ est très peu probable, une grande p-valeur indique que $H_0$ est probable
@@ -925,10 +925,10 @@ $$\mathbf{Y} = \mathbf{X}\beta + \epsilon$$
 
 \subsection{Moindre carré}
 
-La meilleur $\hat{y}$ prédiction de $Y$ pour une valeur $\mathbf{x}=(1,x_1,\dots,x_d)^\intercal$ est
+La meilleure $\hat{y}$ prédiction de $Y$ pour une valeur $\mathbf{x}=(1,x_1,\dots,x_d)^\intercal$ est
 $$\hat{y} = \mathbb{E}(Y | \mathbf{x}) = \mathbf{x}^\top \beta.$$
 
-Mais $\beta$ et $\sigma^2$ sont inconnu, on va les estimer avec la maximisation de vraisemblance :
+Mais $\beta$ et $\sigma^2$ sont inconnus, on va les estimer avec la maximisation de vraisemblance :
 
 On a $\theta = (\beta,\sigma)$ et conditionnelement à $\mathbf{x}_i$, la réponse est normale :
 $$ Y_i | \mathbf{x}_i \sim \mathcal{N}(\mathbf{x}_i^\top \boldsymbol{\beta}; \sigma^2) \quad i = 1, \dots, n $$
@@ -946,7 +946,7 @@ $$\hat{\beta} = (\mathbf{X}^\intercal \mathbf{X})^{-1} \mathbf{X}^\intercal \mat
 
 \bigskip
 
-La meilleur prédiction de $Y_i$ pour un vecteur de facteur $\mathbf{x}_i$ est
+La meilleure prédiction de $Y_i$ pour un vecteur de facteur $\mathbf{x}_i$ est
 $$\hat{y_i} = \mathbf{x_i}^\intercal \hat{\beta} \qquad i=1,\dots,n$$
 ou sous forme de matrice, si $\hat{\mathbf{y}} = (y_1,\dots,y_n)^\intercal$, $\hat{\mathbf{y}} = \mathbf{X}\hat{\beta}$. Donc
 
@@ -1042,7 +1042,7 @@ On rejette $H_0$ au niveau $\alpha$ si
     \item Pour $H_1 : \beta_j \neq \beta_{j,0}$, on rejette $T_j^* < t_{n-d-1,\alpha/2}$ ou $T_j^* > t_{n-d-1,1-\alpha/2}$
 \end{itemize}
 
-Un \textbf{interval de confiance} pour $\beta_j$ au niveau $1 - \alpha$ est un interval $[\beta_{j,L},\beta_{j,U}]$ tel que $\beta_j$ est dans cet interval avec probabilité $1-\alpha$
+Un \textbf{intervalle de confiance} pour $\beta_j$ au niveau $1 - \alpha$ est un intervalle $[\beta_{j,L},\beta_{j,U}]$ tel que $\beta_j$ est dans cet intervalle avec probabilité $1-\alpha$
 
 Puisque c'est $\sim$ à une student's T, on peut trouver
 $$\left[ \widehat{\beta}_j + t_{n-d-1, \alpha/2} \widehat{\sigma} \sqrt{c_{jj}} ; \widehat{\beta}_j + t_{n-d-1, 1-\alpha/2} \widehat{\sigma} \sqrt{c_{jj}} \right]$$
@@ -1050,7 +1050,7 @@ $$\left[ \widehat{\beta}_j + t_{n-d-1, \alpha/2} \widehat{\sigma} \sqrt{c_{jj}} 
 
 \subsection{Test de $\beta$ : Régression linéaire simple}
 
-Lorsque $d=1$, $Y_i = \beta_0 + \beta_1 x_i + \epsilon_i$, les coefficients $c_{0,0}$ et $c_{1,1}$ sont simple à calculer :
+Lorsque $d=1$, $Y_i = \beta_0 + \beta_1 x_i + \epsilon_i$, les coefficients $c_{0,0}$ et $c_{1,1}$ sont simples à calculer :
 $$c_{0,0} = \frac{\overline{x^2}}{S_{xx}} \qquad c_{1,1} = \frac{1}{S_{xx}}$$
 où $\overline{x^2} = \frac{1}{2} \sum_{i=1}^n x_i^2$, et $S_{xx} = \sum_{i=1}^n (x_i - \bar{x})^2$
 \begin{itemize}
@@ -1070,11 +1070,11 @@ où $\overline{x^2} = \frac{1}{2} \sum_{i=1}^n x_i^2$, et $S_{xx} = \sum_{i=1}^n
 \end{itemize}
 
 
-\subsection{Interval de prédiction, régression simple}
+\subsection{Intervalle de prédiction, régression simple}
 
 Pour un modèle $Y = \beta_0 + \beta_1 X + \epsilon$, la prédiction pour une valeur non observée $X = x_0$ est
 $$\hat{y_0} = \hat{\beta_0} + \hat{\beta_1} x_0$$
-L'\textbf{interval de prédiction} pour $Y_0$ au niveau $\alpha$ est donné par
+L'\textbf{intervalle de prédiction} pour $Y_0$ au niveau $\alpha$ est donné par
 $$\left[ \hat{y}_0 - S_{pred} \, t_{n-2; 1-\frac{\alpha}{2}} \ ; \ \hat{y}_0 + S_{pred} \, t_{n-2; 1-\frac{\alpha}{2}} \right]$$
 
 où
@@ -1192,7 +1192,7 @@ Sortie $Y \in \mathcal{Y}$ (quantitatif ou qualitatif)
 
 Hypothèse : $Y$ et $X$ sont liés imparfaitement (avec un peu de bruit)
 
-Il existe une fonction $f : \mathbb{R}^p \rightarrow \mathcal{Y}$ tel que :
+Il existe une fonction $f : \mathbb{R}^p \rightarrow \mathcal{Y}$ telle que :
 \begin{itemize}
     \item Pour une régression ($\mathcal{Y} = \mathbb{R}$) :
     $$Y = f(X) + \epsilon$$
@@ -1432,7 +1432,7 @@ On définit $4$ autres métriques :
     \item TN : True Negative
 \end{itemize}
 
-\textbf{Matrice de confusion} : Matrice $\mathcal{C}$ tel que $\mathcal{C}_{ij}$ est le nombre d'éléments de class $j$ classifié dans la classe $i$
+\textbf{Matrice de confusion} : Matrice $\mathcal{C}$ telle que $\mathcal{C}_{ij}$ est le nombre d'éléments de class $j$ classifié dans la classe $i$
 
 \medskip
 
@@ -1462,7 +1462,7 @@ Le dataset est un échantillon de $N$ couples $(x_i,y_i)$ tirés indépendamment
 
 \subsubsection{Fonction de perte}
 
-On cherche une fonction $f$ tel que $Y \approx \hat{Y} := f(X)$
+On cherche une fonction $f$ telle que $Y \approx \hat{Y} := f(X)$
 
 La SDT veut trouver $f$ en minimisant une erreur de prédiction définie par une \textbf{fonction de perte}
 
@@ -1535,7 +1535,7 @@ On considère un cas spécifique :
 
 Un dataset $\mathcal{T} = \{(x_i,y_i)\}_{i=1}^N$ échantillonné depuis $p(X,Y)$  avec
 $$Y(X) = f(X) + \epsilon \quad \text{avec } \mathbb{E}(\epsilon) = 0, \; \mathbb{V}(\epsilon) = \sigma_\epsilon^2$$
-pour un certain bruit $\epsilon$ et $f$ déterministe mais inconnue
+pour un certain bruit $\epsilon$ et $f$ déterministes mais inconnus
 
 \smallskip
 
