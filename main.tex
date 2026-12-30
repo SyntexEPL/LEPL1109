@@ -1109,7 +1109,7 @@ $$\hat{\beta} = (\mathbf{X}^{\top}\mathbf{X})^{-1}\mathbf{X}^{\top}\mathbf{y}.$$
 L'estimation de $X_t|\mathbf{x}_{t-1:t-p}$ est alors
 $$\widehat{x}_t = \widehat{\boldsymbol{\beta}}^{\text{T}} \mathbf{x}_{t-1:t-p}$$
 le variance de prédictions est estimée par
-$$\widehat{\sigma}^2 = \frac{1}{(T-p)-1} \sum_{t=p+1}^{T} (x_t - \widehat{x}_t)^2$$
+$$\widehat{\sigma}^2 = \frac{1}{(n-p)-1} \sum_{t=p+1}^{n} (x_t - \widehat{x}_t)^2$$
 
 \medskip
 
@@ -1118,9 +1118,9 @@ $$\hat{x}_{t+k} = \hat{\beta}^\top \hat{\mathbf{x}}_{(t+k)-1:(t+k)-p}$$
 
 Comment choisir le nombre optimal de "lags" (le nombre de données utilisés pour prédire). Comme tout modèle, la qualité d'un $AR(p)$ peut être mesuré par sa log-vraisemblance, $\ln L(p)$.
 
-Si on a $T$ observations et un modèle $AR(p)$ :
+Si on a $n$ observations et un modèle $AR(p)$ :
 
-$$L(p) := \prod_{t=p+1}^{T} f\left(x_t \mid \hat{\beta}\right)$$
+$$L(p) := \prod_{t=p+1}^{n} f\left(x_t \mid \hat{\beta}\right)$$
 où $f(\hat{x_t} | \hat{\beta})$ est la pdf d'une distribution normale $\mathcal{N} (\hat{x_t}, \hat{\sigma^2})$
 
 $$f(\hat{x}_t | \hat{\beta}) = \frac{1}{\hat{\sigma}\sqrt{2\pi}} \exp\left( -\frac{1}{2} \frac{(x_t - \hat{x}_t)^2}{\hat{\sigma}^2} \right)$$
@@ -1598,7 +1598,7 @@ $$\mathcal{Z}_{\varphi} = \left\{ z_i := x_i^{\top} \varphi \right\}_{i=1}^{N} \
 et la variance $V$ de toutes les projections
 $$V(\varphi) := \frac{1}{N} \sum_{i=1}^N z_i^2$$
 Si on définit
-$$\mathbf{X} \varphi = \begin{pmatrix}
+$$\mathbf{X}_\varphi = \begin{pmatrix}
 x_1^\top \varphi \\
 \vdots \\
 x_N^\top \varphi
