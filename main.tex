@@ -534,7 +534,7 @@ $$\mathbf{X}_B|\mathbf{X}_A = \mathbf{x}_A \sim \mathcal{N}(\mu_{B|A}(\mathbf{x}
 
 \section{Estimation}
 
-Si $X_i \sim (\mu,\sigma)$ alors $\theta = (\mu,\sigma) \in \Theta = \mathbb{R}_+^2$, comment estimer $\theta$
+Si $X_i \sim \mathcal{N}(\mu,\sigma)$ alors $\theta = (\mu,\sigma) \in \Theta = \mathbb{R}_+^2$, comment estimer $\theta$
 
 Un \textbf{estimateur} de $\theta$, noté $\hat{\theta}$ est une fonction $h(.)$ 
 $$\hat{\theta} = h(X_1,\dots, X_n) \in \Theta$$
@@ -654,7 +654,7 @@ Un \textbf{intervalle de confiance} pour $\mu$ au niveau $1 - \alpha$ est un int
 
 \bigskip
 
-Considérons $n$ variables aléatoires $X_{i=1:n} \sim X$, $\mu = \mathbb{E}(X)$ et $\sigma^2 = \mathbb{V}(V)$. Le CLT (théorème central limite) dit que quel que soit la distribution de $X_{i=1:n}$, la moyenne empirique tend à une normale
+Considérons $n$ variables aléatoires $X_{i=1:n} \sim X$, $\mu = \mathbb{E}(X)$ et $\sigma^2 = \mathbb{V}(X)$. Le CLT (théorème central limite) dit que quel que soit la distribution de $X_{i=1:n}$, la moyenne empirique tend à une normale
 $$\bar{X} \sim N\left(\mu, \frac{\sigma^2}{n}\right) \quad \frac{\bar{X} - \mu}{\sqrt{\sigma^2/n}} \sim N(0,1)$$
 
 Dans ce cas $\bar{X}$ est un estimateur de $\mu$ et $\sigma^2$ est connu, on peut trouver
@@ -674,7 +674,7 @@ $$\mu \in \left[ \bar{X} - z_{1-\alpha/2} \sqrt{\sigma^2/n} \; ; \; \bar{X} + z_
 
 \bigskip
 
-Si $X \sim N(\mu, \sigma^2)$, alors $S^2$ est un estimateur de $\sigma$. Puisque $(n-1) \frac{S^2}{\sigma^2} \sim \chi^2_{n-1}$, on trouve que
+Si $X \sim N(\mu, \sigma^2)$, alors $S^2$ est un estimateur de $\sigma^2$. Puisque $(n-1) \frac{S^2}{\sigma^2} \sim \chi^2_{n-1}$, on trouve que
 $$
 P\left(\chi^2_{n-1, \alpha/2} \leq (n-1)\frac{S^2}{\sigma^2} \leq \chi^2_{n-1, 1-\alpha/2}\right) = 1 - \alpha
 $$
@@ -750,10 +750,10 @@ $$H_1 : \mu \neq \mu_0$$
 Si $H_0$ est vrai, un bon choix pour la statistique de test est la Student's T :
 $$T(\mathbf{X}) = \frac{\bar{X} - \mu_0}{\sqrt{\frac{S^2}{n}}}\sim t_{n-1}$$
 
-On trouve une valeur critique $c$ sous la supposition que $H_0$ est vrai :
+On trouve une valeur critique $c$ (potentiellement différent pour chaque cas) sous la supposition que $H_0$ est vrai :
 \begin{itemize}
     \item $P(T(\mathbf{X}) > c | H_0 \text{ est vrai}) = \alpha$
-    \item $P(T(\mathbf{X}) < -c | H_0 \text{ est vrai}) = \alpha$
+    \item $P(T(\mathbf{X}) < c | H_0 \text{ est vrai}) = \alpha$
     \item $P(T(\mathbf{X}) < -c \text{ ou } T(\mathbf{X}) > c | H_0 \text{ est vrai}) = \alpha$
 \end{itemize}
 
@@ -1035,7 +1035,7 @@ $$\left[ \widehat{\beta}_j + t_{n-d-1, \alpha/2} \widehat{\sigma} \sqrt{c_{jj}} 
 
 Lorsque $d=1$, $Y_i = \beta_0 + \beta_1 x_i + \epsilon_i$, les coefficients $c_{0,0}$ et $c_{1,1}$ sont simples à calculer :
 $$c_{0,0} = \frac{\overline{x^2}}{S_{xx}} \qquad c_{1,1} = \frac{1}{S_{xx}}$$
-où $\overline{x^2} = \frac{1}{2} \sum_{i=1}^n x_i^2$, et $S_{xx} = \sum_{i=1}^n (x_i - \bar{x})^2$
+où $\overline{x^2} = \frac{1}{n} \sum_{i=1}^n x_i^2$, et $S_{xx} = \sum_{i=1}^n (x_i - \bar{x})^2$
 \begin{itemize}
     \item On test
     $$H_0 : \beta_1 = \beta_{1,0}$$
@@ -1069,7 +1069,9 @@ $$S_{pred}^2 = \hat{\sigma}^2 \left( 1 + \frac{1}{n} + \frac{(x_0 - \bar{x})^2}{
 
 \section{Analyse de Variance (ANOVA)}
 
-Globalement juste de la régression linéaire
+On veut tester si différents $\mu$ (3 ou plus) sont les même à partir d'un set de données. On peut tester $2$ par deux avec un test d'hypothèse classique, mais ca fait beaucoup de tests.
+
+On fait une régression linéaire avec $d=2$, et on fait le test d'hypothèse que $\beta_1 = \beta_2 = 0$ avec $F^*$
 
 
 \section{Modèles auto-régressif}
